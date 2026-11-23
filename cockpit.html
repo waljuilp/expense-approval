@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Manager Cockpit</title>
+  <link rel="stylesheet" href="cockpit.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">EXPENSE APPROVAL / LAADUNHALLINTA</p>
+      <h1>Test Manager Cockpit</h1>
+      <p>Julkaisun tilanne, testausnäyttö ja avoimet riskit yhdessä näkymässä.</p>
+    </div>
+    <button id="refresh" type="button">Päivitä tiedot</button>
+  </header>
+  <main>
+    <div class="notice" id="scope" role="status">Ladataan tietoja…</div>
+    <div id="errors" role="alert"></div>
+    <section aria-labelledby="overview-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">TILANNEKUVA</p><h2 id="overview-title">Julkaisun kypsyys</h2></div>
+        <p id="updated"></p>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+    <section class="panel" aria-labelledby="coverage-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">JÄLJITETTÄVYYS</p><h2 id="coverage-title">Vaatimukset ja hyväksymiskriteerit</h2></div>
+      </div>
+      <p>Alla ovat löydetyt vaatimukset, eivät vahvistettu julkaisurajaus. Tulokset ovat raporttien havaintoja, eivät vahvistettua näyttöä valitulle versiolle.</p>
+      <div id="coverage-summary" class="metrics"></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Vaatimus</th><th>Kriteeri</th><th>Testit</th><th>Raportoitu tulos</th><th>Näyttö</th></tr></thead>
+        <tbody id="criteria"></tbody>
+      </table></div>
+      <p class="footnote">Käyttöliittymäkomponenttien ja niiden tilojen kattavuutta ei ole laskettu: testien määrä ei osoita kattavuutta.</p>
+    </section>
+    <section class="panel" aria-labelledby="unit-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">YKSIKKÖTESTAUS</p><h2 id="unit-title">Yksikkötestien ajohistoria</h2></div>
+      </div>
+      <p>Erillinen testitaso; tulokset eivät korvaa selain- tai hyväksymistestausta. Muuttunut työpuu ei ole sama kuin tallennettu commit.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Ajo (UTC)</th><th>Tila</th><th>Läpi</th><th>Hylätty</th><th>Ohitettu</th><th>Liiketoimintalogiikan kattavuus</th><th>Versio ja näyttö</th></tr></thead>
+        <tbody id="unit-runs"></tbody>
+      </table></div>
+    </section>
+    <section class="panel" aria-labelledby="runs-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">TESTIAJOT</p><h2 id="runs-title">Selainkohtaiset tulokset</h2></div>
+      </div>
+      <p>Viimeisin ajo näytetään ensin. Ajotunnus ei yksin osoita, mitä commitia on testattu.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Ajo (UTC)</th><th>Selain</th><th>Läpi</th><th>Hylätty</th><th>Ohitettu</th><th>Kesto</th><th>Näyttö</th></tr></thead>
+        <tbody id="runs"></tbody>
+      </table></div>
+    </section>
+    <div class="two-columns">
+      <section class="panel" aria-labelledby="bugs-title">
+        <p class="eyebrow">VIRHEET JA RISKIT</p><h2 id="bugs-title">Avoimet GitHub-bugit</h2>
+        <p>Repositorion avoimet <code>bug</code>-tunnisteiset issuet; yhteys julkaisuun on tuntematon.</p>
+        <div id="bugs"></div>
+        <h3>Testiraporttien erilliset havainnot</h3>
+        <div id="observations"></div>
+      </section>
+      <section class="panel" aria-labelledby="gate-title">
+        <p class="eyebrow">RELEASE READINESS</p><h2 id="gate-title">Julkaisuvalmiuden tarkistuslista</h2>
+        <div id="readiness"></div>
+      </section>
+    </div>
+    <footer><a href="index.html">← Takaisin sovellukseen</a> · <a href="COCKPIT.md">Käyttöohje ja laskentasäännöt</a></footer>
+  </main>
+  <script type="module" src="cockpit.mjs"></script>
+</body>
+</html>

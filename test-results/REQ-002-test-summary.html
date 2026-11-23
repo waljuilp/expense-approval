@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REQ-002 – Testien yhteenveto</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      color: #1f2937;
+      background: #f3f4f6;
+    }
+
+    body {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    header,
+    section {
+      margin-bottom: 1.25rem;
+      padding: 1.5rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.75rem;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+    }
+
+    h1,
+    h2 {
+      color: #111827;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    h2 {
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    li {
+      margin: 0.3rem 0;
+    }
+
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      color: #065f46;
+      background: #d1fae5;
+      font-weight: 700;
+    }
+
+    .run-summary {
+      border-color: #6ee7b7;
+      background: #ecfdf5;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th,
+    td {
+      padding: 0.65rem;
+      border: 1px solid #d1d5db;
+      text-align: left;
+    }
+
+    th {
+      background: #f3f4f6;
+    }
+
+    .pass {
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    code {
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+      background: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>REQ-002 – Testien yhteenveto</h1>
+    <p>
+      <a href="../tests/ui/expense_approval.robot">expense_approval.robot</a>
+      sisältää viisi Robot Framework -UI-testiä. Testit käyttävät
+      Browser-kirjastoa ja harjoittavat sovellusta aidoissa selaimissa.
+    </p>
+    <div class="summary">
+      <span class="badge">5 end-to-end-testiä</span>
+      <span class="badge">Firefox</span>
+      <span class="badge">Google Chrome</span>
+      <span class="badge">Microsoft Edge</span>
+    </div>
+  </header>
+
+  <section class="run-summary">
+    <h2>Viimeisimmän ajon tulos</h2>
+    <p>
+      Ajotunnus: <code>20261123T064511Z</code><br />
+      Ajankohta: 23.11.2026 klo 08:45–08:45
+    </p>
+    <p><strong>Kokonaistulos: 15/15 testiä läpäisty, 0 epäonnistunutta.</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Selain</th>
+          <th>Testit</th>
+          <th>Kesto</th>
+          <th>Tulos</th>
+          <th>Raportit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Firefox</td>
+          <td>5/5 läpäisty</td>
+          <td>7,87 s</td>
+          <td class="pass">PASS</td>
+          <td>
+            <a href="../.github/test-reports/20261123T064511Z/firefox/report.html">Raportti</a> ·
+            <a href="../.github/test-reports/20261123T064511Z/firefox/log.html">Loki</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Google Chrome</td>
+          <td>5/5 läpäisty</td>
+          <td>5,93 s</td>
+          <td class="pass">PASS</td>
+          <td>
+            <a href="../.github/test-reports/20261123T064511Z/chrome/report.html">Raportti</a> ·
+            <a href="../.github/test-reports/20261123T064511Z/chrome/log.html">Loki</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Microsoft Edge</td>
+          <td>5/5 läpäisty</td>
+          <td>8,15 s</td>
+          <td class="pass">PASS</td>
+          <td>
+            <a href="../.github/test-reports/20261123T064511Z/edge/report.html">Raportti</a> ·
+            <a href="../.github/test-reports/20261123T064511Z/edge/log.html">Loki</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Kaikki viisi testitapausta läpäisivät jokaisessa tuetussa selaimessa:
+      käyttöliittymäkomponentit, lomakkeen lähetys, esimiehen hyväksyntä,
+      suodattimet ja toiminnot sekä tallennusvirheet.
+    </p>
+  </section>
+
+  <section>
+    <h2>1. Käyttöliittymän peruskomponentit</h2>
+    <p>Testi tarkistaa, että alkutilassa näkyvät kaikki olennaiset komponentit:</p>
+    <ul>
+      <li>Sivun otsikko sekä kulujen määrä- ja summayhteenvedot.</li>
+      <li>Kululomakkeen otsikko, kenttien nimet ja kaikki syöttökentät.</li>
+      <li>Kategoriavalitsin ja vaihtoehdot Travel, Office, Training ja Other.</li>
+      <li>Kulun lähetyspainike.</li>
+      <li>Kululistan otsikko, kaikki suodatinpainikkeet ja niiden aktiivinen tila.</li>
+      <li>Tyhjän listan viesti ja tyhjä kululista.</li>
+      <li>Tallennusvirheilmoitus, joka on normaalitilassa piilotettu.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Lomakkeen validointi ja hyväksytty kulu</h2>
+    <ul>
+      <li>Tyhjä lomake ei läpäise validointia.</li>
+      <li>Kuvaus, summa, kategoria ja muistiinpanot voidaan syöttää.</li>
+      <li>Kulun lähetys lisää sen näkyvään kululistaan.</li>
+      <li>Kulusta näytetään kuvaus, kategoria, muistiinpano, summa ja tila.</li>
+      <li>Alle 1 000 euron kulu hyväksytään automaattisesti.</li>
+      <li>Lähetettyjen kulujen määrä ja hyväksytty summa päivittyvät oikein.</li>
+      <li>Kulu ja sen tiedot säilyvät sivun uudelleenlatauksen jälkeen.</li>
+      <li>Poistopainike on nähtävillä.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Esimiehen hyväksyntä</h2>
+    <ul>
+      <li>Yli 1 000 euron kulun tilaksi tulee <strong>Pending manager approval</strong>.</li>
+      <li>Odotettaessa olevan kulun määrä kasvaa.</li>
+      <li>Kulun summaa ei lisätä hyväksyttyjen kulujen yhteissummaan ennen hyväksyntää.</li>
+      <li>Näkyvissä ovat Manager approve-, Reject- ja Delete-painikkeet.</li>
+      <li>Esimiehen hyväksyntä vaihtaa kulun tilan hyväksytyksi.</li>
+      <li>Hyväksytty summa ja lähetettyjen määrä päivittyvät.</li>
+      <li>Hyväksytty tila säilyy sivun latauksen jälkeen.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Suodattimet ja kulujen toiminnot</h2>
+    <ul>
+      <li>All-suodin näyttää kaikki kulut.</li>
+      <li>Submitted-suodin näyttää lähetyksen sekä esimiehen hyväksynnän odottavat kulut.</li>
+      <li>Suodattimen aktiivinen tila päivittyy oikein.</li>
+      <li>Tavallisen kulun hyväksymispainike näkyy ja toimii.</li>
+      <li>Kulun hyväksyntä ja hylkäys muuttavat näkyvää listaa ja yhteenvetoja.</li>
+      <li>Approved-suodin näyttää hyväksytyt kulut.</li>
+      <li>Rejected-suodin näyttää hylätyt kulut.</li>
+      <li>Kulun poistaminen vähentää listan sisältöä.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Tallennusvirheiden käsittely</h2>
+    <ul>
+      <li>Virheellinen tallennettu data näyttää selkeän virheilmoituksen.</li>
+      <li>Viallinen data poistaa lähetyspainikkeen käytöstä, jotta dataa ei ylikirjoiteta.</li>
+      <li>Sovellus toimii jälleen, kun tallennettu data on palautettu kelvolliseksi.</li>
+      <li>Simuloitu tallennusvirhe näyttää käyttäjälle tallennusvirheilmoituksen.</li>
+      <li>Epäonnistunutta kulua ei lisätä käyttöliittymään.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Testiympäristö ja tulokset</h2>
+    <ul>
+      <li>Testit suoritetaan Firefoxissa, Google Chromessa ja Microsoft Edgessä.</li>
+      <li>Sovellus käynnistetään testejä varten paikalliseen HTTP-palvelimeen.</li>
+      <li>Selaintallennus eristetään jokaisen testin ajokerralle.</li>
+      <li>HTML-, loki- ja XML-raportit tallennetaan hakemistoon
+        <code>.github/test-reports</code>.</li>
+      <li>Testisarja sisältää viisi end-to-end-testiä, jotka kattavat näkyvät
+        käyttöliittymäkomponentit ja niiden toiminnot.</li>
+    </ul>
+  </section>
+</body>
+</html>

@@ -14,27 +14,13 @@
     style: "currency",
     currency: "EUR",
   });
+  const logic = globalThis.ExpenseLogic;
 
   let expenses;
   let activeFilter = "all";
 
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    expenses = raw ? JSON.parse(raw) : [];
-    if (!Array.isArray(expenses)) throw new Error("Invalid expense data");
-    const oldStatuses = { pending: "SUBMITTED", approved: "APPROVED", rejected: "REJECTED" };
-    expenses = expenses.map((expense) => {
-      if (!expense || !Number.isFinite(expense.amount) || expense.amount <= 0) {
-        throw new Error("Invalid saved expense amount");
-      }
-      const status = oldStatuses[expense.status] || expense.status;
-      return {
-        ...expense,
-        status: status === "SUBMITTED" && expense.amount > 1000
-          ? "PENDING_MANAGER_APPROVAL"
-          : status,
-      };
-    });
+    expenses = logic.loadExpenses(localStorage, STORAGE_KEY);
   } catch (error) {
     storageError.textContent = "Could not load saved expenses. Changes are disabled to protect your data.";
     storageError.hidden = false;
@@ -45,8 +31,7 @@
 
   function saveExpenses(updated) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      expenses = updated;
+      expenses = logic.saveExpenses(localStorage, STORAGE_KEY, updated);
       storageError.hidden = true;
       return true;
     } catch (error) {
@@ -55,10 +40,6 @@
       console.error("Could not save expenses:", error);
       return false;
     }
-  }
-
-  function isSubmitted(expense) {
-    return expense.status === "SUBMITTED" || expense.status === "PENDING_MANAGER_APPROVAL";
   }
 
   descriptionInput.addEventListener("input", () => {
@@ -86,7 +67,7 @@
       amount,
       category: data.get("category"),
       notes: data.get("notes").trim(),
-      status: amount > 1000 ? "PENDING_MANAGER_APPROVAL" : "APPROVED",
+      status: logic.initialStatus(amount),
       createdAt: new Date().toISOString(),
     };
     if (saveExpenses([expense, ...expenses])) {
@@ -110,34 +91,17 @@
     const button = event.target.closest("button[data-action]");
     if (!button) return;
     const { action, id } = button.dataset;
-    const expense = expenses.find((item) => item.id === id);
-    if (!expense) return;
-
-    let updated;
-    if (action === "delete") {
-      updated = expenses.filter((item) => item.id !== id);
-    } else if (isSubmitted(expense) && (action === "approve" || action === "reject")) {
-      const status = action === "approve" ? "APPROVED" : "REJECTED";
-      updated = expenses.map((item) => item.id === id ? { ...item, status } : item);
-    } else {
-      return;
-    }
+    const updated = logic.transitionExpenses(expenses, id, action);
+    if (!updated) return;
     if (saveExpenses(updated)) render();
   });
 
   function render() {
-    const visible = activeFilter === "all"
-      ? expenses
-      : expenses.filter((expense) =>
-        activeFilter === "SUBMITTED" ? isSubmitted(expense) : expense.status === activeFilter
-      );
+    const visible = logic.filterExpenses(expenses, activeFilter);
     list.replaceChildren(...visible.map(renderItem));
     emptyMessage.classList.toggle("hidden", visible.length > 0);
-    pendingCount.textContent = `${expenses.filter(isSubmitted).length} submitted`;
-    const approvedTotal = expenses
-      .filter((expense) => expense.status === "APPROVED")
-      .reduce((sum, expense) => sum + expense.amount, 0);
-    totalAmount.textContent = `Approved: ${currencyFormat.format(approvedTotal)}`;
+    pendingCount.textContent = `${logic.submittedCount(expenses)} submitted`;
+    totalAmount.textContent = `Approved: ${currencyFormat.format(logic.approvedTotal(expenses))}`;
   }
 
   function renderItem(expense) {
@@ -170,7 +134,7 @@
       ? "Pending manager approval"
       : expense.status;
     actions.append(status);
-    if (isSubmitted(expense)) {
+    if (logic.isSubmitted(expense)) {
       actions.append(
         actionButton(
           "approve",
