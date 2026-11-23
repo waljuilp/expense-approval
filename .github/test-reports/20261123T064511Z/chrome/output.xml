@@ -1,0 +1,1764 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.5 on darwin)" generated="2026-11-23T08:45:19.658467" rpa="false" schemaversion="5">
+<suite id="s1" name="Expense Approval" source="/Users/ilpo.waljus/expense-approval/tests/ui/expense_approval.robot">
+<kw name="Start Application Server" type="SETUP">
+<kw name="Normalize Path" owner="OperatingSystem">
+<msg time="2026-11-23T08:45:19.751577" level="INFO">${root} = /Users/ilpo.waljus/expense-approval</msg>
+<var>${root}</var>
+<arg>/Users/ilpo.waljus/expense-approval/tests/ui${/}..${/}..</arg>
+<doc>Normalizes the given path.</doc>
+<status status="PASS" start="2026-11-23T08:45:19.751470" elapsed="0.000123"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-11-23T08:45:19.751775" level="INFO">${ROOT} = /Users/ilpo.waljus/expense-approval</msg>
+<arg>${ROOT}</arg>
+<arg>${root}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-11-23T08:45:19.751650" elapsed="0.000141"/>
+</kw>
+<kw name="Start Process" owner="Process">
+<msg time="2026-11-23T08:45:19.752363" level="INFO">Starting process:
+python3 -m http.server 8732 --bind 127.0.0.1</msg>
+<msg time="2026-11-23T08:45:19.754799" level="INFO">${process} = &lt;Popen: returncode: None args: ['python3', '-m', 'http.server', '8732', '--b...&gt;</msg>
+<var>${process}</var>
+<arg>${PYTHON_EXECUTABLE}</arg>
+<arg>-m</arg>
+<arg>http.server</arg>
+<arg>${PORT}</arg>
+<arg>--bind</arg>
+<arg>${HOST}</arg>
+<arg>cwd=${ROOT}</arg>
+<arg>alias=expense-approval-server</arg>
+<arg>stdout=${OUTPUT DIR}${/}server.log</arg>
+<arg>stderr=STDOUT</arg>
+<doc>Starts a new process on background.</doc>
+<status status="PASS" start="2026-11-23T08:45:19.751831" elapsed="0.003015"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-11-23T08:45:19.755319" level="INFO">${SERVER_PROCESS} = &lt;Popen: returncode: None args: ['python3', '-m', 'http.server', '8732', '--b...&gt;</msg>
+<arg>${SERVER_PROCESS}</arg>
+<arg>${process}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-11-23T08:45:19.755019" elapsed="0.000316"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Verify Application Server">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-11-23T08:45:19.755860" level="INFO">${probe} = import urllib.request; urllib.request.urlopen('http://127.0.0.1:8732/', timeout=1).read(1)</msg>
+<var>${probe}</var>
+<arg>import urllib.request; urllib.request.urlopen('${BASE_URL}', timeout=1).read(1)</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-11-23T08:45:19.755735" elapsed="0.000135"/>
+</kw>
+<kw name="Run Process" owner="Process">
+<msg time="2026-11-23T08:45:19.756051" level="INFO">Starting process:
+python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8732/', timeout=1).read(1)"</msg>
+<msg time="2026-11-23T08:45:19.757580" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-11-23T08:45:19.855272" level="INFO">Process completed.</msg>
+<msg time="2026-11-23T08:45:19.855463" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${PYTHON_EXECUTABLE}</arg>
+<arg>-c</arg>
+<arg>${probe}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-11-23T08:45:19.755908" elapsed="0.099572"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-11-23T08:45:19.856191" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-11-23T08:45:19.855673" elapsed="0.000549"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:19.755632" elapsed="0.100635"/>
+</kw>
+<arg>5x</arg>
+<arg>200ms</arg>
+<arg>Verify Application Server</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-11-23T08:45:19.755380" elapsed="0.100915"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:19.751170" elapsed="0.105154"/>
+</kw>
+<test id="s1-t1" name="All Initial User Interface Components Are Visible" line="23">
+<kw name="Open Application" type="SETUP">
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>10s</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-11-23T08:45:19.856820" elapsed="0.000301"/>
+</kw>
+<if>
+<branch type="IF" condition="'${BROWSER_CHANNEL}' != '${EMPTY}'">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-23T08:45:19.857667" level="INFO">{"browser": "chromium", "headless": true, "channel": "chrome", "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/Users/ilpo.waljus/expense-approval/.github/test-reports/20261123T064511Z/chrome/browser/traces/temp/0f9f0e24-bde8-4dbe-8872-99f40bea57ce"}</msg>
+<msg time="2026-11-23T08:45:19.874422" level="INFO">Starting Browser process /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/Browser/wrapper/index.js using at 127.0.0.1:50888</msg>
+<msg time="2026-11-23T08:45:21.715431" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"channel":"chrome","chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/Users/ilpo.waljus/expense-approval/.github/test-reports/20261123T064511Z/chrome/browser/traces/temp/0f9f0e24-bde8-4dbe-8872-99f40bea57ce"}</msg>
+<arg>${BROWSER_ENGINE}</arg>
+<arg>headless=True</arg>
+<arg>channel=${BROWSER_CHANNEL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-23T08:45:19.857378" elapsed="1.858347"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:19.857174" elapsed="1.858698"/>
+</branch>
+<branch type="ELSE">
+<kw name="New Browser" owner="Browser">
+<arg>${BROWSER_ENGINE}</arg>
+<arg>headless=True</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="NOT RUN" start="2026-11-23T08:45:21.716276" elapsed="0.000053"/>
+</kw>
+<status status="NOT RUN" start="2026-11-23T08:45:21.715954" elapsed="0.000416"/>
+</branch>
+<status status="PASS" start="2026-11-23T08:45:19.857160" elapsed="1.859237"/>
+</if>
+<kw name="New Context" owner="Browser">
+<msg time="2026-11-23T08:45:21.717765" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  }
+}</msg>
+<msg time="2026-11-23T08:45:21.727901" level="INFO">Successfully created context. </msg>
+<msg time="2026-11-23T08:45:21.727959" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'height': 720, 'width': 1280}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-11-23T08:45:21.716490" elapsed="0.011512"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-23T08:45:22.164089" level="INFO">Successfully initialized new page object and opened url: http://127.0.0.1:8732/</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-23T08:45:21.728101" elapsed="0.436159"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:19.856700" elapsed="2.307699"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.191876" level="INFO">Text: 'Expense Approval'</msg>
+<arg>css=h1</arg>
+<arg>==</arg>
+<arg>Expense Approval</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.164656" elapsed="0.027310"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.200397" level="INFO">Text: '0 submitted'</msg>
+<arg>id=pending-count</arg>
+<arg>==</arg>
+<arg>0 submitted</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.192077" elapsed="0.008410"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.208661" level="INFO">Text: 'Approved: €0.00'</msg>
+<arg>id=total-amount</arg>
+<arg>==</arg>
+<arg>Approved: €0.00</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.200640" elapsed="0.008109"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.219646" level="INFO">Text: 'Submit an expense'</msg>
+<arg>css=section.panel:first-of-type h2</arg>
+<arg>==</arg>
+<arg>Submit an expense</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.208899" elapsed="0.010821"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.228364" level="INFO">Text: 'Description'</msg>
+<arg>css=label[for="description"]</arg>
+<arg>==</arg>
+<arg>Description</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.219835" elapsed="0.008620"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.236141" level="INFO">Text: 'Amount (€)'</msg>
+<arg>css=label[for="amount"]</arg>
+<arg>==</arg>
+<arg>Amount (€)</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.228609" elapsed="0.007642"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.244093" level="INFO">Text: 'Category'</msg>
+<arg>css=label[for="category"]</arg>
+<arg>==</arg>
+<arg>Category</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.236431" elapsed="0.007752"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.249360" level="INFO">Text: 'Notes (optional)'</msg>
+<arg>css=label[for="notes"]</arg>
+<arg>==</arg>
+<arg>Notes (optional)</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.244333" elapsed="0.005107"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-11-23T08:45:22.251761" level="INFO">Waited for Element with selector id=description at state visible</msg>
+<arg>id=description</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.249592" elapsed="0.002232"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-11-23T08:45:22.254002" level="INFO">Waited for Element with selector id=amount at state visible</msg>
+<arg>id=amount</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.251907" elapsed="0.002152"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-11-23T08:45:22.255773" level="INFO">Waited for Element with selector id=category at state visible</msg>
+<arg>id=category</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.254133" elapsed="0.001696"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-11-23T08:45:22.257723" level="INFO">Waited for Element with selector id=notes at state visible</msg>
+<arg>id=notes</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.255897" elapsed="0.001936"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.266674" level="INFO">Text: 'Submit expense'</msg>
+<arg>css=button[type="submit"]</arg>
+<arg>==</arg>
+<arg>Submit expense</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.257910" elapsed="0.008822"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>css=#category option</arg>
+<arg>==</arg>
+<arg>4</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.266833" elapsed="0.001721"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.272731" level="INFO">Text: 'Travel'</msg>
+<arg>css=#category option:nth-of-type(1)</arg>
+<arg>==</arg>
+<arg>Travel</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.268624" elapsed="0.004153"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.277215" level="INFO">Text: 'Office'</msg>
+<arg>css=#category option:nth-of-type(2)</arg>
+<arg>==</arg>
+<arg>Office</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.272855" elapsed="0.004440"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.282332" level="INFO">Text: 'Training'</msg>
+<arg>css=#category option:nth-of-type(3)</arg>
+<arg>==</arg>
+<arg>Training</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.277433" elapsed="0.004951"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.286471" level="INFO">Text: 'Other'</msg>
+<arg>css=#category option:nth-of-type(4)</arg>
+<arg>==</arg>
+<arg>Other</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.282477" elapsed="0.004048"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.290396" level="INFO">Text: 'Expenses'</msg>
+<arg>css=section.panel-wide h2</arg>
+<arg>==</arg>
+<arg>Expenses</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.286619" elapsed="0.003881"/>
+</kw>
+<kw name="Filter Buttons Should Be Available">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.295880" level="INFO">Text: 'All'</msg>
+<arg>css=#filters [data-filter="all"]</arg>
+<arg>==</arg>
+<arg>All</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.290793" elapsed="0.005149"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.298931" level="INFO">Text: 'Submitted'</msg>
+<arg>css=#filters [data-filter="SUBMITTED"]</arg>
+<arg>==</arg>
+<arg>Submitted</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.296058" elapsed="0.002910"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.301686" level="INFO">Text: 'Approved'</msg>
+<arg>css=#filters [data-filter="APPROVED"]</arg>
+<arg>==</arg>
+<arg>Approved</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.299049" elapsed="0.002673"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.304486" level="INFO">Text: 'Rejected'</msg>
+<arg>css=#filters [data-filter="REJECTED"]</arg>
+<arg>==</arg>
+<arg>Rejected</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.301787" elapsed="0.002733"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>css=#filters button</arg>
+<arg>==</arg>
+<arg>4</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.304584" elapsed="0.001018"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:22.290638" elapsed="0.015006"/>
+</kw>
+<kw name="Get Attribute" owner="Browser">
+<msg time="2026-11-23T08:45:22.307761" level="INFO">Attribute is: 'true'</msg>
+<arg>css=#filters [data-filter="all"]</arg>
+<arg>aria-pressed</arg>
+<arg>==</arg>
+<arg>true</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the HTML ``attribute`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.305696" elapsed="0.002095"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-11-23T08:45:22.309051" level="INFO">Waited for Element with selector id=empty-message at state visible</msg>
+<arg>id=empty-message</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.307845" elapsed="0.001250"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:22.312379" level="INFO">Text: 'No expenses to display.'</msg>
+<arg>id=empty-message</arg>
+<arg>==</arg>
+<arg>No expenses to display.</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.309158" elapsed="0.003268"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>css=#expense-list &gt; li</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.312506" elapsed="0.000958"/>
+</kw>
+<kw name="Get Element States" owner="Browser">
+<msg time="2026-11-23T08:45:22.318662" level="INFO">States are: ['attached', 'hidden', 'enabled', 'defocused']</msg>
+<arg>id=storage-error</arg>
+<arg>contains</arg>
+<arg>hidden</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Get the active states from the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.313520" elapsed="0.005192"/>
+</kw>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-11-23T08:45:22.731447" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.318858" elapsed="0.412670"/>
+</kw>
+<tag>AC-006</tag>
+<tag>AC-007</tag>
+<tag>AC-008</tag>
+<status status="PASS" start="2026-11-23T08:45:19.856372" elapsed="2.875199"/>
+</test>
+<test id="s1-t2" name="Form Inputs Validate And Submit A Visible Approved Expense" line="51">
+<kw name="Open Application" type="SETUP">
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>10s</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.734282" elapsed="0.000231"/>
+</kw>
+<if>
+<branch type="IF" condition="'${BROWSER_CHANNEL}' != '${EMPTY}'">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-23T08:45:22.734986" level="INFO">{"browser": "chromium", "headless": true, "channel": "chrome", "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/Users/ilpo.waljus/expense-approval/.github/test-reports/20261123T064511Z/chrome/browser/traces/temp/7e9092d5-cf31-4195-b514-3129164b3f90"}</msg>
+<msg time="2026-11-23T08:45:22.972875" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"channel":"chrome","chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/Users/ilpo.waljus/expense-approval/.github/test-reports/20261123T064511Z/chrome/browser/traces/temp/7e9092d5-cf31-4195-b514-3129164b3f90"}</msg>
+<arg>${BROWSER_ENGINE}</arg>
+<arg>headless=True</arg>
+<arg>channel=${BROWSER_CHANNEL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.734747" elapsed="0.238270"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:22.734557" elapsed="0.238529"/>
+</branch>
+<branch type="ELSE">
+<kw name="New Browser" owner="Browser">
+<arg>${BROWSER_ENGINE}</arg>
+<arg>headless=True</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="NOT RUN" start="2026-11-23T08:45:22.973309" elapsed="0.000042"/>
+</kw>
+<status status="NOT RUN" start="2026-11-23T08:45:22.973131" elapsed="0.000254"/>
+</branch>
+<status status="PASS" start="2026-11-23T08:45:22.734547" elapsed="0.238861"/>
+</if>
+<kw name="New Context" owner="Browser">
+<msg time="2026-11-23T08:45:22.974477" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  }
+}</msg>
+<msg time="2026-11-23T08:45:22.980919" level="INFO">Successfully created context. </msg>
+<msg time="2026-11-23T08:45:22.980980" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'height': 720, 'width': 1280}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.973478" elapsed="0.007563"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-23T08:45:23.122149" level="INFO">Successfully initialized new page object and opened url: http://127.0.0.1:8732/</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-23T08:45:22.981297" elapsed="0.141016"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:22.734125" elapsed="0.388285"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-23T08:45:23.123007" level="INFO">Clicks the element 'css=button[type="submit"]'.</msg>
+<arg>css=button[type="submit"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.122548" elapsed="0.046269"/>
+</kw>
+<kw name="Evaluate JavaScript" owner="Browser">
+<msg time="2026-11-23T08:45:23.179559" level="INFO">JavaScript executed successfully.</msg>
+<msg time="2026-11-23T08:45:23.179687" level="INFO">${description_invalid} = True</msg>
+<var>${description_invalid}</var>
+<arg>id=description</arg>
+<arg>(element) =&gt; !element.validity.valid</arg>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Executes given javascript on the selected element(s) or on page.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.168949" elapsed="0.010762"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${description_invalid}</arg>
+<arg>${TRUE}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.179829" elapsed="0.000317"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.180608" level="INFO">Fills the text 'Conference taxi' in the given field.</msg>
+<arg>id=description</arg>
+<arg>Conference taxi</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.180264" elapsed="0.005145"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.185970" level="INFO">Fills the text '125.50' in the given field.</msg>
+<arg>id=amount</arg>
+<arg>125.50</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.185592" elapsed="0.004889"/>
+</kw>
+<kw name="Select Options By" owner="Browser">
+<msg time="2026-11-23T08:45:23.190834" level="INFO">Selects the option(s) Travel by attribute SelectAttribute.label from element id=category.</msg>
+<arg>id=category</arg>
+<arg>text</arg>
+<arg>Travel</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Selects options from select element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.190596" elapsed="0.007204"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.198178" level="INFO">Fills the text 'Airport to hotel' in the given field.</msg>
+<arg>id=notes</arg>
+<arg>Airport to hotel</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.197922" elapsed="0.004007"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-23T08:45:23.202481" level="INFO">Clicks the element 'css=button[type="submit"]'.</msg>
+<arg>css=button[type="submit"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.202129" elapsed="0.163423"/>
+</kw>
+<kw name="Expense Should Be Visible">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.369376" level="INFO">Text: 'Conference taxi'</msg>
+<arg>css=.expense-title</arg>
+<arg>==</arg>
+<arg>${description}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.365870" elapsed="0.003553"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.372313" level="INFO">Text: 'Travel'</msg>
+<arg>css=.expense-meta</arg>
+<arg>==</arg>
+<arg>${category}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.369500" elapsed="0.002850"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.376661" level="INFO">Text: 'Airport to hotel'</msg>
+<arg>css=.expense-notes</arg>
+<arg>==</arg>
+<arg>${notes}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.372409" elapsed="0.004302"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.380594" level="INFO">Text: '€125.50'</msg>
+<arg>css=.expense-amount</arg>
+<arg>==</arg>
+<arg>${amount}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.376829" elapsed="0.003808"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.383272" level="INFO">Text: 'APPROVED'</msg>
+<arg>css=.status</arg>
+<arg>==</arg>
+<arg>${status}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.380707" elapsed="0.002605"/>
+</kw>
+<arg>Conference taxi</arg>
+<arg>Travel</arg>
+<arg>Airport to hotel</arg>
+<arg>€125.50</arg>
+<arg>APPROVED</arg>
+<status status="PASS" start="2026-11-23T08:45:23.365681" elapsed="0.017670"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.385987" level="INFO">Text: '0 submitted'</msg>
+<arg>id=pending-count</arg>
+<arg>==</arg>
+<arg>0 submitted</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.383415" elapsed="0.002604"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.388369" level="INFO">Text: 'Approved: €125.50'</msg>
+<arg>id=total-amount</arg>
+<arg>==</arg>
+<arg>Approved: €125.50</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.386075" elapsed="0.002319"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>css=#expense-list button[data-action]</arg>
+<arg>==</arg>
+<arg>1</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.388439" elapsed="0.001130"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.392082" level="INFO">Text: 'Delete'</msg>
+<arg>css=#expense-list button[data-action="delete"]</arg>
+<arg>==</arg>
+<arg>Delete</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.389623" elapsed="0.002496"/>
+</kw>
+<kw name="Reload Page">
+<kw name="Go To" owner="Browser">
+<msg time="2026-11-23T08:45:23.398297" level="INFO">Successfully opened URL http://127.0.0.1:8732/</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Navigates to the given ``url``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.392322" elapsed="0.006058"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:23.392204" elapsed="0.006226"/>
+</kw>
+<kw name="Expense Should Be Visible">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.407006" level="INFO">Text: 'Conference taxi'</msg>
+<arg>css=.expense-title</arg>
+<arg>==</arg>
+<arg>${description}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.398676" elapsed="0.008376"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.409848" level="INFO">Text: 'Travel'</msg>
+<arg>css=.expense-meta</arg>
+<arg>==</arg>
+<arg>${category}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.407126" elapsed="0.002792"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.414207" level="INFO">Text: 'Airport to hotel'</msg>
+<arg>css=.expense-notes</arg>
+<arg>==</arg>
+<arg>${notes}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.410004" elapsed="0.004242"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.416799" level="INFO">Text: '€125.50'</msg>
+<arg>css=.expense-amount</arg>
+<arg>==</arg>
+<arg>${amount}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.414309" elapsed="0.002523"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.419234" level="INFO">Text: 'APPROVED'</msg>
+<arg>css=.status</arg>
+<arg>==</arg>
+<arg>${status}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.416904" elapsed="0.002367"/>
+</kw>
+<arg>Conference taxi</arg>
+<arg>Travel</arg>
+<arg>Airport to hotel</arg>
+<arg>€125.50</arg>
+<arg>APPROVED</arg>
+<status status="PASS" start="2026-11-23T08:45:23.398510" elapsed="0.020802"/>
+</kw>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-11-23T08:45:23.467824" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.419404" elapsed="0.048499"/>
+</kw>
+<tag>AC-006</tag>
+<tag>AC-007</tag>
+<status status="PASS" start="2026-11-23T08:45:22.732990" elapsed="0.734956"/>
+</test>
+<test id="s1-t3" name="Manager Approval Expense Components And Actions Work" line="81">
+<kw name="Open Application" type="SETUP">
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>10s</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.470394" elapsed="0.000219"/>
+</kw>
+<if>
+<branch type="IF" condition="'${BROWSER_CHANNEL}' != '${EMPTY}'">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-23T08:45:23.471073" level="INFO">{"browser": "chromium", "headless": true, "channel": "chrome", "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/Users/ilpo.waljus/expense-approval/.github/test-reports/20261123T064511Z/chrome/browser/traces/temp/a4f66271-9826-4a2d-a622-943b21ce1da2"}</msg>
+<msg time="2026-11-23T08:45:23.704696" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"channel":"chrome","chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/Users/ilpo.waljus/expense-approval/.github/test-reports/20261123T064511Z/chrome/browser/traces/temp/a4f66271-9826-4a2d-a622-943b21ce1da2"}</msg>
+<arg>${BROWSER_ENGINE}</arg>
+<arg>headless=True</arg>
+<arg>channel=${BROWSER_CHANNEL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.470846" elapsed="0.233991"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:23.470658" elapsed="0.234268"/>
+</branch>
+<branch type="ELSE">
+<kw name="New Browser" owner="Browser">
+<arg>${BROWSER_ENGINE}</arg>
+<arg>headless=True</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="NOT RUN" start="2026-11-23T08:45:23.705195" elapsed="0.000076"/>
+</kw>
+<status status="NOT RUN" start="2026-11-23T08:45:23.704976" elapsed="0.000340"/>
+</branch>
+<status status="PASS" start="2026-11-23T08:45:23.470648" elapsed="0.234695"/>
+</if>
+<kw name="New Context" owner="Browser">
+<msg time="2026-11-23T08:45:23.706329" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  }
+}</msg>
+<msg time="2026-11-23T08:45:23.712676" level="INFO">Successfully created context. </msg>
+<msg time="2026-11-23T08:45:23.712770" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'height': 720, 'width': 1280}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.705421" elapsed="0.007415"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-23T08:45:23.851160" level="INFO">Successfully initialized new page object and opened url: http://127.0.0.1:8732/</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.713000" elapsed="0.138375"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:23.470212" elapsed="0.381276"/>
+</kw>
+<kw name="Submit Expense">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.852437" level="INFO">Fills the text 'Equipment purchase' in the given field.</msg>
+<arg>id=description</arg>
+<arg>${description}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.852017" elapsed="0.012449"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.865038" level="INFO">Fills the text '1250.25' in the given field.</msg>
+<arg>id=amount</arg>
+<arg>${amount}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.864654" elapsed="0.004250"/>
+</kw>
+<kw name="Select Options By" owner="Browser">
+<msg time="2026-11-23T08:45:23.869307" level="INFO">Selects the option(s) Office by attribute SelectAttribute.label from element id=category.</msg>
+<arg>id=category</arg>
+<arg>text</arg>
+<arg>${category}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Selects options from select element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.869022" elapsed="0.010111"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.879536" level="INFO">Fills the text 'Requires approval' in the given field.</msg>
+<arg>id=notes</arg>
+<arg>${notes}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.879259" elapsed="0.003007"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-23T08:45:23.882554" level="INFO">Clicks the element 'css=button[type="submit"]'.</msg>
+<arg>css=button[type="submit"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.882353" elapsed="0.034388"/>
+</kw>
+<arg>Equipment purchase</arg>
+<arg>1250.25</arg>
+<arg>Office</arg>
+<arg>Requires approval</arg>
+<status status="PASS" start="2026-11-23T08:45:23.851662" elapsed="0.065142"/>
+</kw>
+<kw name="Expense Should Be Visible">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.920764" level="INFO">Text: 'Equipment purchase'</msg>
+<arg>css=.expense-title</arg>
+<arg>==</arg>
+<arg>${description}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.917074" elapsed="0.003743"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.923810" level="INFO">Text: 'Office'</msg>
+<arg>css=.expense-meta</arg>
+<arg>==</arg>
+<arg>${category}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.920913" elapsed="0.002937"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.927450" level="INFO">Text: 'Requires approval'</msg>
+<arg>css=.expense-notes</arg>
+<arg>==</arg>
+<arg>${notes}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.923915" elapsed="0.003604"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.950427" level="INFO">Text: '€1,250.25'</msg>
+<arg>css=.expense-amount</arg>
+<arg>==</arg>
+<arg>${amount}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.927642" elapsed="0.022839"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.953582" level="INFO">Text: 'PENDING MANAGER APPROVAL'</msg>
+<arg>css=.status</arg>
+<arg>==</arg>
+<arg>${status}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.950577" elapsed="0.003059"/>
+</kw>
+<arg>Equipment purchase</arg>
+<arg>Office</arg>
+<arg>Requires approval</arg>
+<arg>€1,250.25</arg>
+<arg>PENDING MANAGER APPROVAL</arg>
+<status status="PASS" start="2026-11-23T08:45:23.916902" elapsed="0.036790"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.956637" level="INFO">Text: '1 submitted'</msg>
+<arg>id=pending-count</arg>
+<arg>==</arg>
+<arg>1 submitted</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.953761" elapsed="0.002916"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.959586" level="INFO">Text: 'Approved: €0.00'</msg>
+<arg>id=total-amount</arg>
+<arg>==</arg>
+<arg>Approved: €0.00</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.956743" elapsed="0.002896"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.962995" level="INFO">Text: 'Manager approve'</msg>
+<arg>css=button[data-action="approve"]</arg>
+<arg>==</arg>
+<arg>Manager approve</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.959726" elapsed="0.003307"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.965592" level="INFO">Text: 'Reject'</msg>
+<arg>css=button[data-action="reject"]</arg>
+<arg>==</arg>
+<arg>Reject</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.963099" elapsed="0.002534"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:23.968356" level="INFO">Text: 'Delete'</msg>
+<arg>css=button[data-action="delete"]</arg>
+<arg>==</arg>
+<arg>Delete</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.965701" elapsed="0.002692"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-23T08:45:23.968627" level="INFO">Clicks the element 'css=button[data-action="approve"]'.</msg>
+<arg>css=button[data-action="approve"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.968458" elapsed="0.028484"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:24.004492" level="INFO">Text: 'APPROVED'</msg>
+<arg>css=.status</arg>
+<arg>==</arg>
+<arg>APPROVED</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:23.997040" elapsed="0.007543"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:24.012299" level="INFO">Text: '0 submitted'</msg>
+<arg>id=pending-count</arg>
+<arg>==</arg>
+<arg>0 submitted</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.004735" elapsed="0.007619"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:24.019611" level="INFO">Text: 'Approved: €1,250.25'</msg>
+<arg>id=total-amount</arg>
+<arg>==</arg>
+<arg>Approved: €1,250.25</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.012448" elapsed="0.007256"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>css=button[data-action="approve"]</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.019855" elapsed="0.003135"/>
+</kw>
+<kw name="Reload Page">
+<kw name="Go To" owner="Browser">
+<msg time="2026-11-23T08:45:24.031181" level="INFO">Successfully opened URL http://127.0.0.1:8732/</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Navigates to the given ``url``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.023483" elapsed="0.007841"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:24.023164" elapsed="0.008248"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:24.044487" level="INFO">Text: 'APPROVED'</msg>
+<arg>css=.status</arg>
+<arg>==</arg>
+<arg>APPROVED</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.031524" elapsed="0.013066"/>
+</kw>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-11-23T08:45:24.119178" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.044845" elapsed="0.074418"/>
+</kw>
+<tag>AC-006</tag>
+<tag>AC-007</tag>
+<tag>AC-009</tag>
+<status status="PASS" start="2026-11-23T08:45:23.469095" elapsed="0.650212"/>
+</test>
+<test id="s1-t4" name="Filters And All Conditionally Visible Expense Actions Work" line="103">
+<kw name="Open Application" type="SETUP">
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>10s</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.121514" elapsed="0.000207"/>
+</kw>
+<if>
+<branch type="IF" condition="'${BROWSER_CHANNEL}' != '${EMPTY}'">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-23T08:45:24.122164" level="INFO">{"browser": "chromium", "headless": true, "channel": "chrome", "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/Users/ilpo.waljus/expense-approval/.github/test-reports/20261123T064511Z/chrome/browser/traces/temp/41d4cb29-13dc-4505-8bf1-d4f7cbe13f01"}</msg>
+<msg time="2026-11-23T08:45:24.357076" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"channel":"chrome","chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/Users/ilpo.waljus/expense-approval/.github/test-reports/20261123T064511Z/chrome/browser/traces/temp/41d4cb29-13dc-4505-8bf1-d4f7cbe13f01"}</msg>
+<arg>${BROWSER_ENGINE}</arg>
+<arg>headless=True</arg>
+<arg>channel=${BROWSER_CHANNEL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.121952" elapsed="0.235273"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:24.121760" elapsed="0.235533"/>
+</branch>
+<branch type="ELSE">
+<kw name="New Browser" owner="Browser">
+<arg>${BROWSER_ENGINE}</arg>
+<arg>headless=True</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="NOT RUN" start="2026-11-23T08:45:24.357552" elapsed="0.000042"/>
+</kw>
+<status status="NOT RUN" start="2026-11-23T08:45:24.357337" elapsed="0.000292"/>
+</branch>
+<status status="PASS" start="2026-11-23T08:45:24.121751" elapsed="0.235902"/>
+</if>
+<kw name="New Context" owner="Browser">
+<msg time="2026-11-23T08:45:24.358877" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  }
+}</msg>
+<msg time="2026-11-23T08:45:24.365261" level="INFO">Successfully created context. </msg>
+<msg time="2026-11-23T08:45:24.365335" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'height': 720, 'width': 1280}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.357726" elapsed="0.007666"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-23T08:45:24.507706" level="INFO">Successfully initialized new page object and opened url: http://127.0.0.1:8732/</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.365540" elapsed="0.142269"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:24.121357" elapsed="0.386512"/>
+</kw>
+<kw name="Seed Expenses">
+<kw name="Evaluate JavaScript" owner="Browser">
+<msg time="2026-11-23T08:45:24.512000" level="INFO">JavaScript executed successfully.</msg>
+<arg>${None}</arg>
+<arg>(value) =&gt; localStorage.setItem('expense-approval.expenses', value)</arg>
+<arg>arg=${expenses}</arg>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Executes given javascript on the selected element(s) or on page.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.508131" elapsed="0.004052"/>
+</kw>
+<kw name="Go To" owner="Browser">
+<msg time="2026-11-23T08:45:24.520966" level="INFO">Successfully opened URL http://127.0.0.1:8732/</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Navigates to the given ``url``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.512361" elapsed="0.008691"/>
+</kw>
+<arg>[{"id":"legacy","description":"Legacy submission","amount":25,"category":"Other","notes":"","status":"SUBMITTED"},{"id":"manager","description":"Manager pending","amount":1001,"category":"Training","notes":"Review me","status":"PENDING_MANAGER_APPROVAL"},{"id":"approved","description":"Approved item","amount":50,"category":"Office","notes":"","status":"APPROVED"},{"id":"rejected","description":"Rejected item","amount":75,"category":"Travel","notes":"","status":"REJECTED"}]</arg>
+<status status="PASS" start="2026-11-23T08:45:24.507967" elapsed="0.013139"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>css=#expense-list &gt; li</arg>
+<arg>==</arg>
+<arg>4</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.521174" elapsed="0.008353"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-23T08:45:24.529849" level="INFO">Clicks the element 'css=#filters [data-filter="SUBMITTED"]'.</msg>
+<arg>css=#filters [data-filter="SUBMITTED"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.529629" elapsed="0.032323"/>
+</kw>
+<kw name="Get Attribute" owner="Browser">
+<msg time="2026-11-23T08:45:24.569233" level="INFO">Attribute is: 'true'</msg>
+<arg>css=#filters [data-filter="SUBMITTED"]</arg>
+<arg>aria-pressed</arg>
+<arg>==</arg>
+<arg>true</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the HTML ``attribute`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.562055" elapsed="0.007230"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>css=#expense-list &gt; li</arg>
+<arg>==</arg>
+<arg>2</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.569373" elapsed="0.001356"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:24.574037" level="INFO">Text: 'SUBMITTED'</msg>
+<arg>css=#expense-list &gt; li:first-child .status</arg>
+<arg>==</arg>
+<arg>SUBMITTED</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.570804" elapsed="0.003282"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:24.597792" level="INFO">Text: 'PENDING MANAGER APPROVAL'</msg>
+<arg>css=#expense-list &gt; li:nth-child(2) .status</arg>
+<arg>==</arg>
+<arg>PENDING MANAGER APPROVAL</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.574160" elapsed="0.023687"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:24.601141" level="INFO">Text: 'Approve'</msg>
+<arg>css=#expense-list &gt; li:first-child button[data-action="approve"]</arg>
+<arg>==</arg>
+<arg>Approve</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.597938" elapsed="0.003249"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-23T08:45:24.601445" level="INFO">Clicks the element 'css=#expense-list &gt; li:first-child button[data-action="approve"]'.</msg>
+<arg>css=#expense-list &gt; li:first-child button[data-action="approve"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.601260" elapsed="0.026674"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>css=#expense-list &gt; li</arg>
+<arg>==</arg>
+<arg>1</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.628040" elapsed="0.001342"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:24.632568" level="INFO">Text: 'Approved: €75.00'</msg>
+<arg>id=total-amount</arg>
+<arg>==</arg>
+<arg>Approved: €75.00</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.629459" elapsed="0.003159"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-23T08:45:24.632881" level="INFO">Clicks the element 'css=#expense-list &gt; li:first-child button[data-action="reject"]'.</msg>
+<arg>css=#expense-list &gt; li:first-child button[data-action="reject"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.632693" elapsed="0.061571"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-11-23T08:45:24.695922" level="INFO">Waited for Element with selector id=empty-message at state visible</msg>
+<arg>id=empty-message</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.694377" elapsed="0.001591"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:24.698785" level="INFO">Text: '0 submitted'</msg>
+<arg>id=pending-count</arg>
+<arg>==</arg>
+<arg>0 submitted</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.696028" elapsed="0.002799"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-23T08:45:24.699071" level="INFO">Clicks the element 'css=#filters [data-filter="APPROVED"]'.</msg>
+<arg>css=#filters [data-filter="APPROVED"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.698893" elapsed="0.028970"/>
+</kw>
+<kw name="Get Attribute" owner="Browser">
+<msg time="2026-11-23T08:45:24.730430" level="INFO">Attribute is: 'true'</msg>
+<arg>css=#filters [data-filter="APPROVED"]</arg>
+<arg>aria-pressed</arg>
+<arg>==</arg>
+<arg>true</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the HTML ``attribute`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.727971" elapsed="0.002502"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>css=#expense-list &gt; li</arg>
+<arg>==</arg>
+<arg>2</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.730547" elapsed="0.001065"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-23T08:45:24.731844" level="INFO">Clicks the element 'css=#filters [data-filter="REJECTED"]'.</msg>
+<arg>css=#filters [data-filter="REJECTED"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.731679" elapsed="0.029096"/>
+</kw>
+<kw name="Get Attribute" owner="Browser">
+<msg time="2026-11-23T08:45:24.764037" level="INFO">Attribute is: 'true'</msg>
+<arg>css=#filters [data-filter="REJECTED"]</arg>
+<arg>aria-pressed</arg>
+<arg>==</arg>
+<arg>true</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the HTML ``attribute`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.760887" elapsed="0.003211"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>css=#expense-list &gt; li</arg>
+<arg>==</arg>
+<arg>2</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.764196" elapsed="0.001309"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-23T08:45:24.765751" level="INFO">Clicks the element 'css=#expense-list &gt; li:first-child button[data-action="delete"]'.</msg>
+<arg>css=#expense-list &gt; li:first-child button[data-action="delete"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.765577" elapsed="0.028765"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>css=#expense-list &gt; li</arg>
+<arg>==</arg>
+<arg>1</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.794456" elapsed="0.001471"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-23T08:45:24.796195" level="INFO">Clicks the element 'css=#filters [data-filter="all"]'.</msg>
+<arg>css=#filters [data-filter="all"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.796005" elapsed="0.031657"/>
+</kw>
+<kw name="Get Attribute" owner="Browser">
+<msg time="2026-11-23T08:45:24.830700" level="INFO">Attribute is: 'true'</msg>
+<arg>css=#filters [data-filter="all"]</arg>
+<arg>aria-pressed</arg>
+<arg>==</arg>
+<arg>true</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the HTML ``attribute`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.827783" elapsed="0.002964"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>css=#expense-list &gt; li</arg>
+<arg>==</arg>
+<arg>3</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.830826" elapsed="0.001176"/>
+</kw>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-11-23T08:45:24.918365" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.832111" elapsed="0.086346"/>
+</kw>
+<tag>AC-006</tag>
+<tag>AC-008</tag>
+<tag>AC-009</tag>
+<status status="PASS" start="2026-11-23T08:45:24.120372" elapsed="0.798133"/>
+</test>
+<test id="s1-t5" name="Storage Error Components Are Visible On Load And Save Failures" line="132">
+<kw name="Open Application" type="SETUP">
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>10s</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.921104" elapsed="0.000251"/>
+</kw>
+<if>
+<branch type="IF" condition="'${BROWSER_CHANNEL}' != '${EMPTY}'">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-23T08:45:24.921852" level="INFO">{"browser": "chromium", "headless": true, "channel": "chrome", "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/Users/ilpo.waljus/expense-approval/.github/test-reports/20261123T064511Z/chrome/browser/traces/temp/ef28aecc-25b7-4cf9-8ee8-96ef688e4bfc"}</msg>
+<msg time="2026-11-23T08:45:25.156624" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"channel":"chrome","chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/Users/ilpo.waljus/expense-approval/.github/test-reports/20261123T064511Z/chrome/browser/traces/temp/ef28aecc-25b7-4cf9-8ee8-96ef688e4bfc"}</msg>
+<arg>${BROWSER_ENGINE}</arg>
+<arg>headless=True</arg>
+<arg>channel=${BROWSER_CHANNEL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-23T08:45:24.921611" elapsed="0.235170"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:24.921403" elapsed="0.235490"/>
+</branch>
+<branch type="ELSE">
+<kw name="New Browser" owner="Browser">
+<arg>${BROWSER_ENGINE}</arg>
+<arg>headless=True</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="NOT RUN" start="2026-11-23T08:45:25.157060" elapsed="0.000086"/>
+</kw>
+<status status="NOT RUN" start="2026-11-23T08:45:25.156937" elapsed="0.000269"/>
+</branch>
+<status status="PASS" start="2026-11-23T08:45:24.921392" elapsed="0.235844"/>
+</if>
+<kw name="New Context" owner="Browser">
+<msg time="2026-11-23T08:45:25.158188" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  }
+}</msg>
+<msg time="2026-11-23T08:45:25.165910" level="INFO">Successfully created context. </msg>
+<msg time="2026-11-23T08:45:25.165964" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'height': 720, 'width': 1280}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.157330" elapsed="0.008667"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-23T08:45:25.312532" level="INFO">Successfully initialized new page object and opened url: http://127.0.0.1:8732/</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.166207" elapsed="0.146514"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:24.920916" elapsed="0.391926"/>
+</kw>
+<kw name="Evaluate JavaScript" owner="Browser">
+<msg time="2026-11-23T08:45:25.315781" level="INFO">JavaScript executed successfully.</msg>
+<arg>${None}</arg>
+<arg>() =&gt; localStorage.setItem('expense-approval.expenses', '{"invalid": true}')</arg>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Executes given javascript on the selected element(s) or on page.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.312934" elapsed="0.002911"/>
+</kw>
+<kw name="Go To" owner="Browser">
+<msg time="2026-11-23T08:45:25.324606" level="INFO">Successfully opened URL http://127.0.0.1:8732/</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Navigates to the given ``url``.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.315922" elapsed="0.008769"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-11-23T08:45:25.333565" level="INFO">Waited for Element with selector id=storage-error at state visible</msg>
+<arg>id=storage-error</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.324789" elapsed="0.008874"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:25.342094" level="INFO">Text: 'Could not load saved expenses. Changes are disabled to protect your data.'</msg>
+<arg>id=storage-error</arg>
+<arg>==</arg>
+<arg>Could not load saved expenses. Changes are disabled to protect your data.</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.333758" elapsed="0.008403"/>
+</kw>
+<kw name="Get Attribute" owner="Browser">
+<msg time="2026-11-23T08:45:25.346003" level="INFO">Attribute is: ''</msg>
+<arg>css=button[type="submit"]</arg>
+<arg>disabled</arg>
+<arg>==</arg>
+<arg>${EMPTY}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the HTML ``attribute`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.342273" elapsed="0.003775"/>
+</kw>
+<kw name="Evaluate JavaScript" owner="Browser">
+<msg time="2026-11-23T08:45:25.347338" level="INFO">JavaScript executed successfully.</msg>
+<arg>${None}</arg>
+<arg>() =&gt; localStorage.setItem('expense-approval.expenses', '[]')</arg>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Executes given javascript on the selected element(s) or on page.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.346131" elapsed="0.001254"/>
+</kw>
+<kw name="Go To" owner="Browser">
+<msg time="2026-11-23T08:45:25.352387" level="INFO">Successfully opened URL http://127.0.0.1:8732/</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Navigates to the given ``url``.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.347445" elapsed="0.005012"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-11-23T08:45:25.357126" level="INFO">Waited for Element with selector id=storage-error at state hidden</msg>
+<arg>id=storage-error</arg>
+<arg>hidden</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.352541" elapsed="0.004649"/>
+</kw>
+<kw name="Evaluate JavaScript" owner="Browser">
+<msg time="2026-11-23T08:45:25.358839" level="INFO">JavaScript executed successfully.</msg>
+<arg>${None}</arg>
+<arg>() =&gt; { Storage.prototype.setItem = () =&gt; { throw new Error('simulated write failure'); }; }</arg>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Executes given javascript on the selected element(s) or on page.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.357266" elapsed="0.001626"/>
+</kw>
+<kw name="Submit Expense">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-23T08:45:25.359580" level="INFO">Fills the text 'Unsaved expense' in the given field.</msg>
+<arg>id=description</arg>
+<arg>${description}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.359191" elapsed="0.004235"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-23T08:45:25.363738" level="INFO">Fills the text '10.00' in the given field.</msg>
+<arg>id=amount</arg>
+<arg>${amount}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.363520" elapsed="0.002888"/>
+</kw>
+<kw name="Select Options By" owner="Browser">
+<msg time="2026-11-23T08:45:25.366675" level="INFO">Selects the option(s) Other by attribute SelectAttribute.label from element id=category.</msg>
+<arg>id=category</arg>
+<arg>text</arg>
+<arg>${category}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Selects options from select element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.366486" elapsed="0.009531"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-23T08:45:25.376510" level="INFO">Fills the text 'Save failure' in the given field.</msg>
+<arg>id=notes</arg>
+<arg>${notes}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.376190" elapsed="0.003727"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-23T08:45:25.380236" level="INFO">Clicks the element 'css=button[type="submit"]'.</msg>
+<arg>css=button[type="submit"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.380015" elapsed="0.032967"/>
+</kw>
+<arg>Unsaved expense</arg>
+<arg>10.00</arg>
+<arg>Other</arg>
+<arg>Save failure</arg>
+<status status="PASS" start="2026-11-23T08:45:25.358996" elapsed="0.054051"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-11-23T08:45:25.414583" level="INFO">Waited for Element with selector id=storage-error at state visible</msg>
+<arg>id=storage-error</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.413122" elapsed="0.001503"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-23T08:45:25.417511" level="INFO">Text: 'Could not save your changes. Please check browser storage.'</msg>
+<arg>id=storage-error</arg>
+<arg>==</arg>
+<arg>Could not save your changes. Please check browser storage.</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.414680" elapsed="0.002875"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>css=#expense-list &gt; li</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.417626" elapsed="0.001154"/>
+</kw>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-11-23T08:45:25.486588" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.418899" elapsed="0.067772"/>
+</kw>
+<tag>AC-006</tag>
+<tag>AC-007</tag>
+<status status="PASS" start="2026-11-23T08:45:24.919776" elapsed="0.566937"/>
+</test>
+<kw name="Stop Application Server" type="TEARDOWN">
+<if>
+<branch type="IF" condition="$SERVER_PROCESS is not None">
+<kw name="Terminate Process" owner="Process">
+<msg time="2026-11-23T08:45:25.488414" level="INFO">Gracefully terminating process.</msg>
+<msg time="2026-11-23T08:45:25.590958" level="INFO">Process completed.</msg>
+<arg>expense-approval-server</arg>
+<doc>Stops the process gracefully or forcefully.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.488289" elapsed="0.102755"/>
+</kw>
+<kw name="Wait For Process" owner="Process">
+<msg time="2026-11-23T08:45:25.591399" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-11-23T08:45:25.591423" level="INFO">Process completed.</msg>
+<arg>expense-approval-server</arg>
+<doc>Waits for the process to complete or to reach the given timeout.</doc>
+<status status="PASS" start="2026-11-23T08:45:25.591170" elapsed="0.000272"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:25.488153" elapsed="0.103313"/>
+</branch>
+<status status="PASS" start="2026-11-23T08:45:25.488143" elapsed="0.103350"/>
+</if>
+<status status="PASS" start="2026-11-23T08:45:25.488044" elapsed="0.103476"/>
+</kw>
+<status status="PASS" start="2026-11-23T08:45:19.661308" elapsed="5.930232"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="5" fail="0" skip="0">AC-006</stat>
+<stat pass="4" fail="0" skip="0">AC-007</stat>
+<stat pass="2" fail="0" skip="0">AC-008</stat>
+<stat pass="2" fail="0" skip="0">AC-009</stat>
+</tag>
+<suite>
+<stat name="Expense Approval" id="s1" pass="5" fail="0" skip="0">Expense Approval</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
